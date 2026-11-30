@@ -73,9 +73,9 @@ dauerhaft ca. 80–120 mA.
    „Erase device“ nur beim allerersten Mal anhaken – sonst gehen Einstellungen und Kopplung
    verloren.
 
-**Variante B – Ein-Klick-Seite:** Wenn GitHub Pages für dieses Repository aktiviert ist
-(Quelle: Ordner `/docs`), gibt es unter `https://<benutzer>.github.io/<repo>/flash/` eine
-Installationsseite mit einem einzigen „Installieren“-Knopf (ESP Web Tools).
+**Variante B – Ein-Klick-Seite:** <https://fruitsmart.github.io/switch2-wake/docs/flash/> öffnen
+(Chrome/Edge am Computer) und auf „Installieren“ klicken (ESP Web Tools). Danach kann direkt
+das WLAN eingerichtet werden.
 
 **Variante C – Kommandozeile:**
 

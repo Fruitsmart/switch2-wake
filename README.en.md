@@ -30,8 +30,9 @@ real controllers keep player 1. The AMOLED display shows the time or any Home As
 
 ## Quick start
 
-1. **Flash:** <https://web.esphome.io> → Connect → Install → `switch2wake-factory.bin` from the
-   [releases](../../releases). Or `esptool --chip esp32s3 write-flash 0x0 switch2wake-factory.bin`.
+1. **Flash:** one-click installer at <https://fruitsmart.github.io/switch2-wake/docs/flash/>
+   (Chrome/Edge), or <https://web.esphome.io> → Connect → Install → `switch2wake-factory.bin`
+   from the [releases](../../releases). Or `esptool --chip esp32s3 write-flash 0x0 switch2wake-factory.bin`.
 2. **Wi-Fi:** connect your phone to the open network **"Switch2Wake-Setup"**, open
    **192.168.4.1**, choose your 2.4 GHz network and enter MQTT broker details. (Improv Serial
    via web.esphome.io works too.)
