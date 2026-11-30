@@ -1,0 +1,52 @@
+# Switch 2 Wecker – Display-Kacheln aus Home Assistant befüllen
+# In automations.yaml einfügen (oder per UI im YAML-Modus) und die Sensoren anpassen.
+- alias: "Switch-2-Wecker: Display-Kacheln"
+  mode: queued
+  triggers:
+    - trigger: time_pattern
+      seconds: "/30"
+    - trigger: state
+      entity_id:
+        - sensor.DEIN_PV_SENSOR
+        - sensor.DEIN_AKKU_SENSOR
+        - sensor.DEIN_AUSSENTEMPERATUR_SENSOR
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: switch2wake/tile/1
+        retain: true
+        payload: >-
+          {{ {"title": "PV-Leistung",
+              "value": ((states('sensor.DEIN_PV_SENSOR') | float(0)) / 1000) | round(2) | string | replace('.', ',') ~ " kW",
+              "color": "#f5b301"} | tojson }}
+    - action: mqtt.publish
+      data:
+        topic: switch2wake/tile/2
+        retain: true
+        payload: >-
+          {% set soc = states('sensor.DEIN_AKKU_SENSOR') | float(0) %}
+          {{ {"title": "Hausakku",
+              "value": soc | round(0) | int ~ " %",
+              "color": "#3ddc84" if soc >= 30 else "#ff4558"} | tojson }}
+    - action: mqtt.publish
+      data:
+        topic: switch2wake/tile/3
+        retain: true
+        # benötigt die Integration "Nintendo Switch Parental Controls"
+        payload: >-
+          {% set m = states('sensor.DEINE_SWITCH_used_screen_time') | int(0) %}
+          {{ {"title": "Spielzeit heute",
+              "value": ((m // 60) ~ " h " ~ (m % 60) ~ " min") if m >= 60 else (m ~ " min"),
+              "color": "#e60012"} | tojson }}
+    - action: mqtt.publish
+      data:
+        topic: switch2wake/tile/4
+        retain: true
+        payload: >-
+          {{ {"title": "Außen",
+              "value": states('sensor.DEIN_AUSSENTEMPERATUR_SENSOR') | float(0) | round(1) | string | replace('.', ',') ~ " °C",
+              "color": "#7fb8ff"} | tojson }}
+
+# Kachel leeren:
+#   action: mqtt.publish
+#   data: {topic: switch2wake/tile/4, retain: true, payload: ""}

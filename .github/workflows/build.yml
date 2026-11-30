@@ -1,0 +1,41 @@
+name: Firmware bauen
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bauen
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py set-target esp32s3
+          idf.py build
+          cd build
+          python -m esptool --chip esp32s3 merge-bin -o ../switch2wake-factory.bin \
+            --flash-mode dio --flash-size 16MB --flash-freq 80m @flash_args
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: switch2wake-firmware
+          path: |
+            switch2wake-factory.bin
+            build/switch2wake.bin
+
+      - name: Release-Anhang
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: switch2wake-factory.bin

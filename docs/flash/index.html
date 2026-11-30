@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Switch 2 Wecker – Firmware installieren</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#111;color:#eee;max-width:560px;margin:auto;padding:28px;line-height:1.5}
+    h1{font-size:26px} a{color:#9cf} img{max-width:100%;border-radius:12px}
+    .card{background:#1b1b22;border-radius:14px;padding:18px;margin:18px 0}
+    esp-web-install-button button[slot=activate]{background:#e60012;color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:17px;cursor:pointer}
+    small{color:#888}
+  </style>
+</head>
+<body>
+  <h1>Switch 2 Wecker</h1>
+  <p>Weckt eine Nintendo Switch 2 aus Home Assistant. Firmware für den
+     <b>LilyGO T-Display-S3 AMOLED</b>.</p>
+  <img src="../images/display-kacheln.png" alt="Display">
+  <div class="card">
+    <p>1. Board per USB-C anschließen (Chrome oder Edge am Computer).<br>
+       2. Auf „Installieren“ klicken und den Port wählen.<br>
+       3. Danach direkt das WLAN einrichten – oder später über das WLAN
+          „Switch2Wake-Setup“ und 192.168.4.1.</p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Installieren</button>
+      <span slot="unsupported">Dein Browser unterstützt kein Web Serial – bitte Chrome oder Edge am Computer verwenden.</span>
+      <span slot="not-allowed">Die Seite muss über HTTPS geöffnet werden.</span>
+    </esp-web-install-button>
+  </div>
+  <p><small>Kein offizielles Nintendo-Produkt. Nutzung auf eigene Gefahr.
+     Anleitung und Quellcode: siehe README im Repository.</small></p>
+</body>
+</html>

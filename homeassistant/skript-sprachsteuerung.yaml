@@ -1,0 +1,13 @@
+# Skript für Sprachassistenten (Assist, Alexa über Nabu Casa, …) – scripts.yaml
+# Danach das Skript unter Einstellungen → Sprachassistenten freigeben.
+# Optional vorher den Fernseher einschalten (Entität anpassen oder Zeilen löschen).
+switch_einschalten:
+  alias: "Switch einschalten"
+  icon: mdi:nintendo-switch
+  sequence:
+    # - action: media_player.turn_on
+    #   target:
+    #     entity_id: media_player.DEIN_FERNSEHER
+    - action: button.press
+      target:
+        entity_id: button.switch_2_wecker_aufwecken

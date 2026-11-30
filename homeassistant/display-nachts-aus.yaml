@@ -1,0 +1,15 @@
+# Display nachts aus, morgens wieder an (gegen Einbrennen) – automations.yaml
+- alias: "Switch-2-Wecker: Display nachts aus"
+  triggers:
+    - trigger: time
+      at: "22:30:00"
+      id: "aus"
+    - trigger: time
+      at: "06:30:00"
+      id: "an"
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.switch_2_wecker_display_helligkeit
+      data:
+        value: "{{ 0 if trigger.id == 'aus' else 160 }}"

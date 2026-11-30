@@ -1,0 +1,35 @@
+# Display nur an, solange die Switch läuft.
+# Benötigt die Integration "Nintendo Switch Parental Controls" (Jugendschutz-App muss mit der
+# Konsole verknüpft sein). Die Spielzeit steigt jede Minute, solange gespielt wird.
+# Display geht beim Wecken über das Board sofort an, beim Einschalten per Joy-Con mit
+# 1–3 Minuten Verzögerung, und ca. 10 Minuten nach dem Ausschalten wieder aus.
+
+# --- configuration.yaml ---
+template:
+  - triggers:
+      - trigger: state
+        entity_id: sensor.DEINE_SWITCH_used_screen_time
+      - trigger: state
+        entity_id: sensor.switch_2_wecker_status
+        to: "geweckt"
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ trigger.entity_id == 'sensor.switch_2_wecker_status' or
+             (trigger.to_state.state | int(0)) > (trigger.from_state.state | int(0)) }}
+    binary_sensor:
+      - name: "Switch 2 aktiv"
+        state: "on"
+        auto_off: "00:10:00"
+
+# --- automations.yaml ---
+# - alias: "Switch-2-Wecker: Display folgt der Switch"
+#   triggers:
+#     - trigger: state
+#       entity_id: binary_sensor.switch_2_aktiv
+#   actions:
+#     - action: number.set_value
+#       target:
+#         entity_id: number.switch_2_wecker_display_helligkeit
+#       data:
+#         value: "{{ 160 if trigger.to_state.state == 'on' else 0 }}"
